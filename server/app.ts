@@ -9,6 +9,7 @@ import { ai } from './routes/ai';
 import { fn } from './routes/functions';
 import { oauth } from './routes/oauth';
 import { mobile } from './routes/mobile';
+import { presence } from './routes/presence';
 import { HttpError } from './lib/records';
 
 export const app = new Hono();
@@ -22,6 +23,7 @@ app.route('/api/functions', fn);
 app.route('/api/calendar', calendar);
 app.route('/api/oauth', oauth);
 app.route('/api/mobile', mobile);
+app.route('/api/presence', presence);
 
 app.notFound((c) => {
   if (c.req.path.startsWith('/api/')) return c.json({ error: 'Not found' }, 404);

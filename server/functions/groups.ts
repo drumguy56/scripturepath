@@ -4,7 +4,7 @@ import { requireAdmin, type Actor } from '../lib/auth';
 import { getAccessToken } from '../lib/google';
 import { readScope } from '../lib/policy';
 import { HttpError, getRecord, isUuid } from '../lib/records';
-import { countVerifiedUsers, getUserName, svc } from '../lib/svc';
+import { countLiveUsers, countVerifiedUsers, getUserName, svc } from '../lib/svc';
 import { CURRICULUM } from '../shared/curriculum';
 import { buildSessions, eventTimes } from '../shared/groupSchedule';
 
@@ -39,7 +39,7 @@ export async function calendarStatus(actor: Actor) {
 
 // A single community number for the home screen. No user details are returned.
 export async function communityStats() {
-  return { members: await countVerifiedUsers() };
+  return { members: await countVerifiedUsers(), live: await countLiveUsers() };
 }
 
 // Display names of everyone joined to the given study groups.

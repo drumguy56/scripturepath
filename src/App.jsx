@@ -1,4 +1,6 @@
 import { Toaster } from "@/components/ui/toaster"
+import { ThemeProvider } from 'next-themes'
+import { THEME_DEFAULT } from '@/lib/theme'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -12,6 +14,7 @@ import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import Home from '@/pages/Home';
+import Welcome from '@/pages/Welcome';
 import Library from '@/pages/Library';
 import StudyDetail from '@/pages/StudyDetail';
 import Lesson from '@/pages/Lesson';
@@ -24,6 +27,12 @@ import OAuthAuthorize from '@/pages/OAuthAuthorize';
 const LoginRedirect = () => {
   const location = useLocation();
   return <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+};
+
+// "/" is public: visitors see the verse of the day, signed-in users get the app home.
+const RootPage = () => {
+  const { user } = useAuth();
+  return user ? <AppLayout /> : <Welcome />;
 };
 
 const AuthenticatedApp = () => {
@@ -45,10 +54,13 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
+      <Route path="/" element={<RootPage />}>
+        <Route index element={<Home />} />
+      </Route>
+
       <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
         <Route path="/oauth/authorize" element={<OAuthAuthorize />} />
         <Route element={<AppLayout />}>
-          <Route path="/" element={<Home />} />
           <Route path="/library" element={<Library />} />
           <Route path="/study/:studyId" element={<StudyDetail />} />
           <Route path="/study/:studyId/lesson/:lessonId" element={<Lesson />} />
@@ -69,15 +81,17 @@ const AuthenticatedApp = () => {
 function App() {
 
   return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <ScrollToTop />
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
+    <ThemeProvider attribute="class" defaultTheme={THEME_DEFAULT} enableSystem={false} storageKey="sp-theme">
+      <AuthProvider>
+        <QueryClientProvider client={queryClientInstance}>
+          <Router>
+            <ScrollToTop />
+            <AuthenticatedApp />
+          </Router>
+          <Toaster />
+        </QueryClientProvider>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

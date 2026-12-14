@@ -30,7 +30,7 @@ export default function Home() {
   const [continueStudy, setContinueStudy] = useState(null);
   const [nextLesson, setNextLesson] = useState(null);
   const [reflectionCount, setReflectionCount] = useState(0);
-  const [memberCount, setMemberCount] = useState(0);
+  const [liveCount, setLiveCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function Home() {
         setStudies(studyPage.items);
         setProgressList(progressPage.items);
         setReflectionCount(reflections);
-        setMemberCount(stats?.data?.members || 0);
+        setLiveCount(stats?.data?.live || 0);
 
         const latest = progressPage.items[0];
         if (latest) {
@@ -118,7 +118,7 @@ export default function Home() {
         {!loading && (
           <div className="mt-8 grid grid-cols-2 gap-y-6 border-y border-border/80 py-6 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-border/80">
             {[
-              { value: memberCount, label: 'Readers in the app' },
+              { value: liveCount, label: 'Reading now' },
               { value: lessonsFinished, label: 'Lessons finished' },
               { value: reflectionCount, label: 'Reflections written' },
               { value: progressList.length, label: 'Studies begun' },

@@ -39,3 +39,10 @@ export async function countVerifiedUsers(): Promise<number> {
   const rows = await client<{ n: string }[]>`select count(*)::text as n from users where verified = true`;
   return Number(rows[0]?.n ?? 0);
 }
+
+// Signed-in users seen in the last few minutes.
+export async function countLiveUsers(minutes = 3): Promise<number> {
+  const rows = await client<{ n: string }[]>`
+    select count(*)::text as n from presence where last_seen > now() - make_interval(mins => ${minutes})`;
+  return Number(rows[0]?.n ?? 0);
+}

@@ -11,7 +11,7 @@ export default function Groups() {
   const [groups, setGroups] = useState([]);
   const [memberNames, setMemberNames] = useState({});
   const [loading, setLoading] = useState(true);
-  const [memberCount, setMemberCount] = useState(0);
+  const [liveCount, setLiveCount] = useState(0);
   const [creating, setCreating] = useState(false);
   const [inviteCode, setInviteCode] = useState(
     new URLSearchParams(window.location.search).get('code') || ''
@@ -33,7 +33,7 @@ export default function Groups() {
         if (!active) return;
         setGroups(page.items);
         setMemberNames(names?.data?.groups || {});
-        setMemberCount(stats?.data?.members || 0);
+        setLiveCount(stats?.data?.live || 0);
       } finally {
         if (active) setLoading(false);
       }
@@ -55,9 +55,9 @@ export default function Groups() {
             Start a group for your friends, small group or family. Share the invite link and
             everyone walks through the same study at their own pace.
           </p>
-          {!loading && memberCount > 0 && (
+          {!loading && liveCount > 0 && (
             <p className="mt-5 text-[11.5px] uppercase tracking-[0.12em] text-muted-foreground">
-              {memberCount} readers in the app
+              {liveCount} reading now
             </p>
           )}
         </div>

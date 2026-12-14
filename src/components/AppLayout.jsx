@@ -1,7 +1,10 @@
+import { useEffect } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { useAuth } from '@/lib/AuthContext';
+import { startPresence } from '@/lib/presence';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const LOGO =
   '/media/57f3a7272_generated_image.png';
@@ -17,6 +20,8 @@ const LINKS = [
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const initial = (user?.full_name || user?.email || 'S').trim().charAt(0).toUpperCase();
+
+  useEffect(() => startPresence(), []);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -55,6 +60,7 @@ export default function AppLayout() {
             <div className="grid h-9 w-9 place-items-center rounded-full border border-border bg-secondary font-heading text-[14px] text-foreground">
               {initial}
             </div>
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => logout(true)}

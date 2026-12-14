@@ -196,3 +196,7 @@ export function formatDayLabel(date = new Date()) {
     day: 'numeric',
   });
 }
+// A random verse, picked fresh on each call.
+export function getRandomVerse() {
+  return DAILY_VERSES[Math.floor(Math.random() * DAILY_VERSES.length)];
+}
