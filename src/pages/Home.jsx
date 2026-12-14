@@ -8,6 +8,7 @@ import ReadPassageCard from '@/components/ReadPassageCard';
 import StudyCard from '@/components/StudyCard';
 import ContinueStudyCard from '@/components/ContinueStudyCard';
 import { entities, functions } from '@/api/client';
+import { getRandomVerse } from '@/data/dailyVerses';
 
 const HOW_IT_WORKS = [
   {
@@ -25,6 +26,8 @@ const HOW_IT_WORKS = [
 ];
 
 export default function Home() {
+  // One random verse per visit for the closing quote; fixed for the life of this page view.
+  const [closingVerse] = useState(() => getRandomVerse());
   const [studies, setStudies] = useState([]);
   const [progressList, setProgressList] = useState([]);
   const [continueStudy, setContinueStudy] = useState(null);
@@ -84,7 +87,7 @@ export default function Home() {
   return (
     <>
       <section className="mx-auto max-w-[1180px] px-5 pt-6 sm:px-8 sm:pt-8">
-        <VerseOfTheDay />
+        <VerseOfTheDay randomEachVisit />
         <WeatherCard />
       </section>
 
@@ -173,10 +176,10 @@ export default function Home() {
       <section className="mx-auto mt-20 max-w-[1180px] px-5 sm:px-8">
         <div className="rounded-[16px] bg-secondary/70 px-6 py-14 text-center sm:px-12 sm:py-16">
           <p className="mx-auto max-w-[560px] font-heading text-[24px] leading-[1.45] text-foreground sm:text-[28px]">
-            “Thy word is a lamp unto my feet, and a light unto my path.”
+            “{closingVerse.text}”
           </p>
           <p className="mt-4 text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-            Psalm 119:105
+            {closingVerse.reference}
           </p>
         </div>
       </section>

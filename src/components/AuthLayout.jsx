@@ -1,24 +1,30 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/image';
+import ThemeToggle from '@/components/ThemeToggle';
+import { getRandomVerse } from '@/data/dailyVerses';
 
 const LOGO =
   '/media/57f3a7272_generated_image.png';
 
 export default function AuthLayout({ icon: Icon, title, subtitle, footer = null, children }) {
+  const [sideVerse] = React.useState(() => getRandomVerse());
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto grid min-h-screen max-w-[1180px] lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex flex-col px-5 py-8 sm:px-8">
-          <Link to="/" className="flex items-center gap-2.5 self-start">
-            <Image
-              src={LOGO}
-              alt="ScripturePath"
-              fittingType="fit"
-              className="h-8 w-8 object-contain"
-            />
-            <span className="font-heading text-[19px] tracking-tight">ScripturePath</span>
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link to="/" className="flex items-center gap-2.5">
+              <Image
+                src={LOGO}
+                alt="ScripturePath"
+                fittingType="fit"
+                className="h-8 w-8 object-contain"
+              />
+              <span className="font-heading text-[19px] tracking-tight">ScripturePath</span>
+            </Link>
+            <ThemeToggle />
+          </div>
 
           <div className="flex flex-1 items-center py-10">
             <div className="w-full max-w-[400px]">
@@ -49,10 +55,10 @@ export default function AuthLayout({ icon: Icon, title, subtitle, footer = null,
 
         <aside className="hidden flex-col justify-center border-l border-border/70 bg-secondary/40 px-10 lg:flex">
           <p className="glow-heading font-heading text-[24px] leading-[1.45] text-foreground/90">
-            “Thy word is a lamp unto my feet, and a light unto my path.”
+            “{sideVerse.text}”
           </p>
           <p className="mt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Psalm 119:105
+            {sideVerse.reference}
           </p>
           <div className="mt-10 h-px w-16 bg-border" />
           <p className="mt-6 max-w-[240px] text-[13px] leading-relaxed text-muted-foreground">

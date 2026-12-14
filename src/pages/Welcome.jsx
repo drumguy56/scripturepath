@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import VerseOfTheDay from '@/components/VerseOfTheDay';
 import { Image } from '@/components/ui/image';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const LOGO = '/media/57f3a7272_generated_image.png';
 
@@ -15,6 +16,7 @@ export default function Welcome() {
             <span className="font-heading text-[19px] tracking-tight">ScripturePath</span>
           </Link>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link
               to="/login"
               className="rounded-full px-4 py-2 text-[14px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
